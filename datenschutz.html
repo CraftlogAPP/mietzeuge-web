@@ -31,7 +31,7 @@
   <main class="doc">
   
   <h1>Datenschutzerklärung</h1>
-  <p class="stand">Stand: 28.11.2026</p>
+  <p class="stand">Stand: 01.12.2026</p>
   <h2 id="1">1. Verantwortlicher</h2>
   <p>Alexander Pfalz, Einzelunternehmen, Hofsatz 29, 7082 Donnerskirchen, Österreich · E-Mail: <a href="mailto:datenschutz@dexware.app">datenschutz@dexware.app</a></p>
 
@@ -47,7 +47,7 @@
     <li>E-Mail-Adresse und Passwort (verschlüsselt gespeichert) bzw. die Kennung aus „Mit Google anmelden“ / „Mit Apple anmelden“</li>
     <li>Mietakte (Name, Land), Mitgliedschaften und Rollen, Einladungs-Codes</li>
     <li>alles, was du in der App anlegst: Wohnungen (Adresse, Stockwerk, Vermieter bzw. Hausverwaltung mit Kontaktangaben, Ein-/Auszugsdatum, Miete, Kaution, Mietvertrag als Foto/PDF), Räume, Protokolle (Befunde je Prüfpunkt, Notizen, Fotos, Zählerstände, Schlüssel, Namen der Beteiligten und deren Unterschriften), Mängel (Beschreibung, Fotos, Fristen, Briefe)</li>
-    <li>zu jedem Foto: Aufnahmezeit laut Gerät und den SHA-256-Fingerabdruck der Datei</li>
+    <li>zu jedem Foto: Aufnahmezeit laut Gerät und die Prüfsumme (SHA-256) der Datei, eine Art digitaler Fingerabdruck</li>
     <li>technische Daten wie Zeitpunkt der letzten Änderung</li>
   </ul>
   <p>Fotos liegen in einem privaten Speicher, auf den nur die Mitglieder deiner Mietakte Zugriff haben (Anzeige über zeitlich begrenzte, signierte Links). Rechtsgrundlage ist die Erfüllung des Nutzungsvertrags (Art. 6 Abs. 1 lit. b DSGVO).</p>
@@ -55,10 +55,10 @@
   <p><strong>Hosting, Datenbank, Anmeldung, Dateispeicher und Server-Funktionen:</strong> Supabase (Supabase Pte. Ltd., Singapur); Datenbank und Dateispeicher in der EU-Region (Frankfurt). Mit dem Anbieter besteht ein Auftragsverarbeitungsvertrag; soweit Daten außerhalb der EU/des EWR verarbeitet werden, auf Grundlage der EU-Standardvertragsklauseln (Art. 46 DSGVO).</p>
   <p><strong>Anmeldung mit Google oder Apple (optional):</strong> Wir erhalten vom jeweiligen Anbieter (Google Ireland Ltd. bzw. Apple Distribution International Ltd.) eine Kennung, deine E-Mail-Adresse (bei Apple auf Wunsch eine Weiterleitungsadresse) und ggf. deinen Namen.</p>
 
-  <h2 id="5">5. Prüfcode (Versiegeln) und öffentliche Prüfseite</h2>
-  <p>Schließt du ein Protokoll mit Wohnungs-Paket und Konto ab, speichern wir einen <strong>Nachweis</strong>: den SHA-256-Fingerabdruck des gesamten Protokolls, die Fingerabdrücke der Fotos, die Art des Protokolls (Einzug/Zwischenstand/Auszug) und den Zeitpunkt des Eingangs auf unserem Server. Dafür vergeben wir einen zufälligen Prüfcode.</p>
-  <p>Unter <a href="/verify/">mietzeuge.dexware.app/verify</a> kann jede Person, die den Prüfcode kennt, <strong>nur diese Angaben</strong> abrufen — keine Fotos, keine Namen, keine Adresse, keine Inhalte. Aus einem Fingerabdruck lässt sich der Inhalt nicht zurückrechnen. Damit ein bereits weitergegebener Prüfcode prüfbar bleibt, bleibt der Nachweis auch nach dem Löschen deines Kontos bestehen; ein Bezug zu deinem Konto wird dabei entfernt. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (gewünschte Leistung) und lit. f (berechtigtes Interesse an einem dauerhaft prüfbaren Nachweis). Möchtest du einen Nachweis dennoch entfernen lassen, schreib uns.</p>
-  <p>Wählst du auf der Prüfseite Fotos aus, um sie mit dem Nachweis zu vergleichen, berechnet dein Browser den Fingerabdruck <strong>lokal</strong>; die Fotos werden nicht hochgeladen.</p>
+  <h2 id="5">5. Prüfcode („Prüfcode holen“) und öffentliche Prüfseite</h2>
+  <p>Schließt du ein Protokoll mit Wohnungs-Paket und Konto ab, speichern wir einen <strong>Nachweis</strong>: die Prüfsumme (SHA-256) des gesamten Protokolls, die Prüfsummen der Fotos, die Art des Protokolls (Einzug/Zwischenstand/Auszug) und den Zeitpunkt des Eingangs auf unserem Server (Server-Zeitstempel). Dafür vergeben wir einen zufälligen Prüfcode.</p>
+  <p>Unter <a href="/verify/">mietzeuge.dexware.app/verify</a> kann jede Person, die den Prüfcode kennt, <strong>nur diese Angaben</strong> abrufen — keine Fotos, keine Namen, keine Adresse, keine Inhalte. Aus einer Prüfsumme lässt sich der Inhalt nicht zurückrechnen. Damit ein bereits weitergegebener Prüfcode prüfbar bleibt, bleibt der Nachweis auch nach dem Löschen deines Kontos bestehen; ein Bezug zu deinem Konto wird dabei entfernt. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (gewünschte Leistung) und lit. f (berechtigtes Interesse an einem dauerhaft prüfbaren Nachweis). Möchtest du einen Nachweis dennoch entfernen lassen, schreib uns.</p>
+  <p>Wählst du auf der Prüfseite Fotos aus, um sie mit dem Nachweis zu vergleichen, berechnet dein Browser die Prüfsumme <strong>lokal</strong>; die Fotos werden nicht hochgeladen.</p>
 
   <h2 id="6">6. KI-Funktionen (optional)</h2>
   <p>Startest du „KI beschreibt“ bei einem Mangel-Foto oder lässt du einen Brief von der KI formulieren, wird genau dieses eine Foto bzw. werden die Briefvorlage und die dafür nötigen Eckdaten (z. B. Kautionsbetrag, Auszugsdatum, Mangelbeschreibung, Prüfcodes) verschlüsselt über unsere Server-Funktion an <strong>Anthropic PBC (USA)</strong> übermittelt. Unser Server speichert Foto und Text dabei nicht; das Ergebnis geht nur an deine App. Nach Auskunft des Anbieters werden über die Programmierschnittstelle übermittelte Inhalte nicht zum Training verwendet. Übermittlungen in die USA erfolgen auf Grundlage der EU-Standardvertragsklauseln. Für das Kontingent speichern wir je Mietakte und Monat nur die Zahl der Anfragen. KI-Ergebnisse können fehlerhaft sein — bitte vor dem Verwenden prüfen. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.</p>
