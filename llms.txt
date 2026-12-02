@@ -1,0 +1,49 @@
+# Mietzeuge
+
+> Mietzeuge ist eine App von Dexware für Mieterinnen und Mieter in Deutschland, Österreich und der Schweiz: Einzug, Mängel und Auszug einer Wohnung Raum für Raum dokumentieren – Fotos mit Prüfsumme, Unterschrift beider Seiten am Handy, Übergabeprotokoll als PDF. Android-App bei Google Play. 1 Wohnung gratis, kein Abo; Wohnungs-Paket 24,99 € einmalig je Wohnung.
+
+Sachliche Kurzinfo für Sprachmodelle und Suchdienste. Maßgeblich sind die Angaben auf https://mietzeuge.dexware.app/. Anbieter: Dexware (https://dexware.app/), Kontakt: support@dexware.app.
+
+## Was Mietzeuge macht
+
+- Geführte Prüfliste: für jeden Raum die passenden Prüfpunkte (Wände, Boden, Fenster, Türen, Sanitär …), je Punkt „in Ordnung“ oder „Mangel“ mit Foto.
+- Zähler und Schlüssel: Strom, Gas, Wasser, Heizung mit Foto und Nummer; Schlüssel gezählt und quittiert.
+- Unterschrift am Handy: Mieter und Vermieter (oder Hausverwaltung) unterschreiben in der App, das Übergabeprotokoll ist sofort als PDF fertig.
+- Prüfsumme und Prüfcode: Jedes Foto bekommt beim Aufnehmen eine Prüfsumme (SHA-256); beim Abschließen entsteht eine Prüfsumme über das ganze Protokoll. Mit Wohnungs-Paket setzt der Server einen Zeitstempel und vergibt einen Prüfcode. Spätere Änderungen an Protokoll oder Foto fallen auf. Prüfen kann jeder per QR-Code im PDF oder auf https://mietzeuge.dexware.app/verify/ – die Prüfseite zeigt nur Prüfsummen und Zeit, keine Fotos, Namen oder Adresse.
+- Beim Auszug: Vergleich Einzug ↔ Auszug Punkt für Punkt mit Vorher/Nachher-Schieber („war schon beim Einzug“ / „neu seit Einzug“), Vergleichsbericht als PDF mit Wohnungs-Paket.
+- Mängel in der Mietzeit: sofort mit Foto festhalten, Mängelanzeige mit Frist schreiben, Erinnerung bekommen.
+- Kautions-Tracker: Zeitplan nach dem Auszug je Land, Erinnerung zum Nachfragen, Brief zum Zurückfordern.
+- Offline: funktioniert ohne Netz; mit Konto in der Cloud gesichert und mit Partner oder WG teilbar.
+- Im Browser: Mietakte mit dem Mietzeuge-Konto unter https://dashboard.dexware.app/app/mietzeuge ansehen (Wohnung, Protokolle mit Fotos und Unterschriften, Prüfcode, Mängel, Kaution, PDF). Im Browser wird nur angesehen.
+
+## Für wen
+
+Für Mieterinnen und Mieter in Deutschland, Österreich und der Schweiz – am besten vor der Wohnungsübergabe beim Einzug, sonst für alle Mängel, die schon aufgefallen sind. Der Vermieter braucht die App nicht: Er unterschreibt auf dem Handy des Mieters und bekommt das PDF.
+
+## Was Mietzeuge nicht ist
+
+Keine Rechtsberatung, sondern eine Dokumentationshilfe. Kein qualifizierter eIDAS-Zeitstempel und keine Garantie fürs Gericht; wie ein Gericht oder eine Schlichtungsstelle ein Protokoll würdigt, entscheidet der Einzelfall. Bei Streit helfen Mieterverein, Mietervereinigung, Arbeiterkammer, Schlichtungsstelle oder eine Anwältin bzw. ein Anwalt.
+
+## Preise
+
+- Gratis (0 €): 1 Wohnung mit allen Protokollen, Fotos mit Prüfsumme, Unterschriften und PDF-Protokoll, Mängel, Kautions-Zeitplan, Brief-Vorlagen, Konto und Cloud-Sicherung, Teilen, 5 KI-Proben (Zählerstand vom Foto ablesen).
+- Wohnungs-Paket (24,99 € einmalig je Wohnung, kein Abo): Prüfcode mit Server-Zeitstempel, Prüfcode und QR-Code im PDF, Vergleichsbericht Einzug ↔ Auszug, KI-Briefe und KI-Mangelbeschreibung, weitere Wohnungen (alte und neue beim Umzug).
+- Mietzeuge ist ein eigenständiges Produkt von Dexware mit eigenem Preis, nicht Teil des Dexware-Suite-Abos.
+
+## Ratgeber
+
+- [Übergabeprotokoll Wohnung: Checkliste & Vorlage](https://mietzeuge.dexware.app/ratgeber-uebergabeprotokoll-wohnung.html): Was gehört ins Übergabeprotokoll der Wohnung? Checkliste Raum für Raum mit Zählern, Schlüsseln und Mängeln, Vorlage zum Ausdrucken – für DE, AT und CH.
+- [Kaution zurückfordern: Fristen in DE, AT, CH](https://mietzeuge.dexware.app/ratgeber-kaution-zurueck.html): Wann muss der Vermieter die Kaution zurückzahlen? Fristen, erlaubte Abzüge und Schritte in Deutschland, Österreich und der Schweiz – mit Musterbrief.
+
+## Seiten
+
+- [Startseite](https://mietzeuge.dexware.app/): Funktionen, Prüfcode, Preise, häufige Fragen
+- [Prüfcode prüfen](https://mietzeuge.dexware.app/verify/)
+- [Google Play](https://play.google.com/store/apps/details?id=com.mietzeuge.app): Android-App
+
+## Rechtliches
+
+- [Impressum](https://mietzeuge.dexware.app/impressum.html)
+- [Datenschutz](https://mietzeuge.dexware.app/datenschutz.html)
+- [AGB](https://mietzeuge.dexware.app/agb.html)
+- [Konto löschen](https://mietzeuge.dexware.app/konto-loeschung.html)
