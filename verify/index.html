@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Prüfcode prüfen — Mietzeuge</title>
-  <meta name="description" content="Mietzeuge-Prüfcode prüfen: Hat das Übergabeprotokoll einen Prüfcode und ist es seitdem unverändert?" />
+  <meta name="description" content="Mietzeuge-Prüfcode prüfen: Gibt es zum Übergabeprotokoll einen Prüfcode, wann ging es beim Server ein und gehören Original-Fotos dazu?" />
   <meta name="robots" content="noindex" />
   <meta name="theme-color" content="#061416" />
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
@@ -33,7 +33,7 @@
   <main class="doc">
   
   <h1>Prüfcode prüfen</h1>
-  <p class="stand">Hier prüfst du, ob ein Mietzeuge-Protokoll einen Prüfcode hat und seit dem Server-Zeitstempel unverändert ist.</p>
+  <p class="stand">Hier prüfst du, ob es zu einem Mietzeuge-Protokoll einen Prüfcode gibt, wann es bei unserem Server eingegangen ist und ob Original-Fotos dazugehören.</p>
   <form id="f" class="vf" autocomplete="off">
     <label for="code">Prüfcode (steht im PDF neben dem QR-Code)</label>
     <div class="vrow"><input id="code" type="text" inputmode="text" maxlength="20" placeholder="XXXX-XXXX-XXXX" aria-describedby="codeHint" /><button class="btn primary" id="go" type="submit">Prüfen</button></div>
@@ -50,13 +50,13 @@
 
   <section id="hashSec" hidden>
     <h2>Prüfsumme aus dem PDF vergleichen</h2>
-    <p>Im PDF steht unten „Prüfsumme (SHA-256)“ (in älteren PDFs „Fingerabdruck (SHA-256)“). Stimmt sie mit dem Prüfcode überein, wurde am Protokoll seit dem Server-Zeitstempel nichts geändert.</p>
+    <p>Im PDF steht unten „Prüfsumme (SHA-256)“ (in älteren PDFs „Fingerabdruck (SHA-256)“). Stimmt sie mit dem Prüfcode überein, gehört das PDF zu diesem Prüfcode. Ob Text und Befunde unverändert sind, zeigt dieser Vergleich allein nicht – dafür zusätzlich die Original-Fotos oben prüfen.</p>
     <div class="vrow"><input id="hashIn" type="search" placeholder="64 Zeichen 0–9 a–f" maxlength="80" class="hashin" /><button class="btn ghost" id="hashGo" type="button">Vergleichen</button></div>
     <p id="hashRes"></p>
   </section>
 
   <div class="note">
-    <strong>Was der Prüfcode belegt — und was nicht.</strong> Der Prüfcode belegt, dass genau dieses Protokoll (mit genau diesen Fotos) spätestens zum angezeigten Zeitpunkt bei unserem Server eingegangen ist und seitdem nicht verändert wurde. Er belegt nicht, wer die Fotos gemacht hat, und ist kein qualifizierter elektronischer Zeitstempel nach eIDAS. Inhalte (Fotos, Namen, Adresse) zeigt diese Seite bewusst nicht.
+    <strong>Was der Prüfcode belegt — und was nicht.</strong> Der Prüfcode belegt, dass ein Protokoll mit dieser Prüfsumme und diesen Foto-Prüfsummen spätestens zum angezeigten Zeitpunkt bei unserem Server eingegangen ist. Ob ein Foto dazugehört, zeigt der Vergleich mit der Original-Datei. Ob Text und Befunde eines PDFs unverändert sind, kann diese Seite nicht prüfen. Der Prüfcode belegt auch nicht, wer die Fotos gemacht hat, und ist kein qualifizierter elektronischer Zeitstempel nach eIDAS. Inhalte (Fotos, Namen, Adresse) zeigt diese Seite bewusst nicht.
   </div>
 
   </main>
@@ -75,6 +75,7 @@
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function norm(c){c=(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');return c.length===12?c.slice(0,4)+'-'+c.slice(4,8)+'-'+c.slice(8):c;}
   function fmt(ts){try{return new Date(ts).toLocaleString('de-AT',{timeZone:'Europe/Vienna',dateStyle:'full',timeStyle:'medium'})+' (Wien/Berlin)';}catch(e){return ts;}}
+  function fmtD(ts){try{return new Date(ts).toLocaleDateString('de-AT',{timeZone:'Europe/Vienna',day:'2-digit',month:'2-digit',year:'numeric'});}catch(e){return ts;}}
   function show(html,cls){$('out').innerHTML='<div class="res '+cls+'">'+html+'</div>';}
   function check(code){
     code=norm(code);
@@ -90,7 +91,7 @@
     .then(function(v){
       if(!v||!v.ok){show('<h2><span class="badge">✕</span>Kein Prüfcode gefunden</h2><p>Zu <b>'+esc(code)+'</b> gibt es kein Protokoll mit Prüfcode. Bitte den Code prüfen (0/O und 1/I kommen nicht vor).</p>','bad');return;}
       seal=v;
-      show('<h2><span class="badge">✓</span>Prüfcode gültig, Protokoll unverändert gespeichert</h2>'+
+      show('<h2><span class="badge">✓</span>Prüfcode gefunden – Nachweis vom '+esc(fmtD(v.sealed_at))+' liegt vor</h2>'+
         '<dl class="kv"><dt>Prüfcode</dt><dd>'+esc(v.code)+'</dd><dt>Art</dt><dd>'+esc(KIND[v.kind]||v.kind)+'</dd>'+
         '<dt>Server-Zeitstempel</dt><dd>'+esc(fmt(v.sealed_at))+'</dd><dt>Fotos im Protokoll</dt><dd>'+esc(v.photo_count)+'</dd>'+
         '<dt>Prüfsumme (SHA-256)</dt><dd class="mono">'+esc(v.hash)+'</dd></dl>','ok');
@@ -116,7 +117,7 @@
   $('hashGo').addEventListener('click',function(){
     var h=($('hashIn').value||'').toLowerCase().replace(/[^0-9a-f]/g,'');
     if(!seal){return;}
-    $('hashRes').innerHTML=h.length!==64?'<span class="n">Bitte alle 64 Zeichen eingeben.</span>':h===seal.hash?'<span class="y">✓ Stimmt überein — das PDF gehört zu diesem Prüfcode.</span>':'<span class="n">✕ Stimmt nicht überein — das PDF gehört nicht zu diesem Prüfcode oder wurde verändert.</span>';
+    $('hashRes').innerHTML=h.length!==64?'<span class="n">Bitte alle 64 Zeichen eingeben.</span>':h===seal.hash?'<span class="y">✓ Stimmt überein — das PDF gehört zu diesem Prüfcode.</span> <span class="stand">(Text und Befunde prüft dieser Vergleich nicht.)</span>':'<span class="n">✕ Stimmt nicht überein — das PDF gehört nicht zu diesem Prüfcode oder wurde verändert.</span>';
   });
   var c=(location.search.match(/[?&]c=([^&]+)/)||[])[1];
   if(c){try{c=decodeURIComponent(c);}catch(e){}$('code').value=norm(c);check(c);}
