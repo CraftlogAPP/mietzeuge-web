@@ -26,16 +26,27 @@
     .lead { font-size: 18px; color: var(--muted); margin: 14px 0 22px; max-width: 34em; }
     .cta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .small { font-size: 13px; color: var(--muted); margin-top: 10px; }
-    .art { position: relative; display: flex; justify-content: center; }
-    .art .glow { position: absolute; inset: 8% 10%; border-radius: 50%; background: radial-gradient(closest-side, var(--primary-soft), transparent); filter: blur(6px); }
-    .door { position: relative; width: min(320px, 78vw); height: auto; }
-    .door .outline { stroke-dasharray: 480; stroke-dashoffset: 480; animation: draw 1.2s 0.15s cubic-bezier(.6,.05,.3,1) forwards; }
-    .door .fill { opacity: 0; animation: fade 0.5s 0.9s forwards; }
-    .door .sealg { transform-origin: 100px 72px; transform: scale(.3); opacity: 0; animation: stamp 0.55s 1.45s cubic-bezier(.2,.9,.3,1.2) forwards; }
-    @keyframes draw { to { stroke-dashoffset: 0; } }
-    @keyframes fade { to { opacity: 1; } }
-    @keyframes stamp { 60% { transform: scale(1.08); opacity: 1; } to { transform: scale(1); opacity: 1; } }
-    @media (prefers-reduced-motion: reduce) { .door .outline { stroke-dashoffset: 0; } .door .fill, .door .sealg { opacity: 1; transform: none; } }
+    /* Echte Bildschirme aus der App: Handy-Rahmen, Kopfbild (unten angeschnitten), Bilderreihe */
+    .tel { width: var(--tw); flex: none; border-radius: calc(var(--tw) * .14); padding: calc(var(--tw) * .028); background: #0c0e0f; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), 0 0 0 1px rgba(0,0,0,.55), 0 22px 44px -20px rgba(0,0,0,.6); }
+    .tel .s { position: relative; display: block; overflow: hidden; border-radius: calc(var(--tw) * .115); padding-top: calc(var(--tw) * .1); background: #020d0d; }
+    .tel .s::before { content: ''; position: absolute; left: 50%; top: calc(var(--tw) * .032); width: calc(var(--tw) * .26); height: calc(var(--tw) * .056); margin-left: calc(var(--tw) * -.13); border-radius: 99px; background: #000; }
+    .tel img, .blatt img, .aus img { display: block; width: 100%; height: auto; }
+    .kopfbild { position: relative; height: 480px; overflow: hidden; border-radius: 28px; border: 1px solid var(--border); }
+    .kopfbild { background: linear-gradient(165deg, var(--primary-soft), var(--surface) 70%); }
+    .kopfbild .tel { --tw: 240px; position: absolute; right: 18px; top: 34px; }
+    .blatt { border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(16,41,43,.12), 0 18px 40px -20px rgba(0,0,0,.5); }
+    .kopfbild .blatt { position: absolute; left: 16px; top: 74px; width: 290px; }
+    .reihe { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; padding: 24px 24px 0; border-radius: 24px; border: 1px solid var(--border); background: linear-gradient(170deg, var(--primary-soft), var(--surface) 60%); overflow: hidden; }
+    .reihe figure { display: flex; flex-direction: column; height: 430px; overflow: hidden; }
+    .reihe figcaption { min-height: 92px; padding-bottom: 14px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+    .reihe figcaption b { display: block; color: var(--text); font-size: 15.5px; margin-bottom: 2px; }
+    .reihe .tel { --tw: 212px; }
+    .reihe .blatt { width: 212px; flex: none; }
+    .seit { display: grid; grid-template-columns: 1.05fr 1fr; gap: 32px; align-items: center; }
+    .aus { border-radius: 20px; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow); background: #020d0d; }
+    .seit ul { list-style: none; display: grid; gap: 12px; }
+    .seit li { display: grid; gap: 4px; font-size: 15.5px; color: var(--muted); }
+    .seit li .pill { justify-self: start; }
 
     section.band { padding: 44px 0; }
     section.band h2 { font-size: clamp(22px, 4.6vw, 32px); font-weight: 900; letter-spacing: -0.5px; line-height: 1.2; margin-bottom: 10px; }
@@ -43,6 +54,7 @@
     .pain { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 22px; box-shadow: var(--shadow); }
     .pain q { display: block; font-size: 19px; font-weight: 800; quotes: '„' '“'; margin-bottom: 6px; }
 
+    .band h2 + .feat, .band h2 + details { margin-top: 20px; }
     .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; counter-reset: s; }
     .step { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px; position: relative; box-shadow: var(--shadow); }
     .step::before { counter-increment: s; content: counter(s); display: inline-flex; width: 32px; height: 32px; border-radius: 50%; align-items: center; justify-content: center; background: var(--primary); color: var(--primary-ink); font-weight: 900; margin-bottom: 10px; }
@@ -60,14 +72,6 @@
     .seal-box li { margin-bottom: 4px; }
     .code-demo { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 900; letter-spacing: 1.5px; background: var(--seal); color: var(--seal-ink); border-radius: 10px; padding: 6px 10px; display: inline-block; }
 
-    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .ba { border-radius: 18px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow); }
-    .ba .ph { height: 150px; display: flex; align-items: flex-end; padding: 10px; font-weight: 800; font-size: 13px; color: #fff; background: linear-gradient(160deg, #3a5f61, #163739); position: relative; }
-    .ba .ph.after { background: linear-gradient(160deg, #4b6e70, #1d4446); }
-    .ba .ph .szene { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .ba .ph span.lab { position: relative; background: rgba(0,0,0,.55); border-radius: 8px; padding: 3px 8px; }
-    .ba .ph .scratch { position: absolute; left: 30%; top: 38%; width: 40%; height: 3px; background: #f6c453; transform: rotate(-12deg); border-radius: 2px; box-shadow: 0 0 0 2px rgba(0,0,0,.15); }
-    .ba .body { padding: 12px 14px; font-size: 14.5px; }
     .pill { display: inline-block; border-radius: 100px; padding: 4px 10px; font-weight: 800; font-size: 12.5px; }
     .pill.old { background: var(--seal); color: var(--seal-ink); }
     .pill.new { background: rgba(194, 65, 12, 0.14); color: var(--red); }
@@ -94,13 +98,19 @@
     .final p { color: #8fb5b0; margin: 8px auto 18px; max-width: 32em; }
 
     @media (max-width: 860px) {
-      .hero { grid-template-columns: 1fr; gap: 10px; padding-top: 8px; }
-      .art { order: -1; }
+      .hero { grid-template-columns: 1fr; gap: 26px; padding-top: 8px; }
+      .seit { grid-template-columns: 1fr; gap: 20px; }
+      .reihe { grid-template-columns: repeat(4, 212px); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+      .reihe::-webkit-scrollbar { display: none; }
+      .reihe figure { scroll-snap-align: center; }
       .steps { grid-template-columns: 1fr 1fr; }
       .feat, .lands { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 560px) {
-      .steps, .feat, .lands, .prices, .compare { grid-template-columns: 1fr; }
+      .steps, .feat, .lands, .prices { grid-template-columns: 1fr; }
+      .kopfbild { height: 410px; }
+      .kopfbild .tel { --tw: 224px; right: 12px; top: 26px; }
+      .kopfbild .blatt { width: 230px; left: 12px; top: 70px; }
       .seal-box { grid-template-columns: 1fr; }
       .lead { font-size: 16.5px; }
       .cta .btn { width: 100%; }
@@ -133,24 +143,9 @@
         <p class="small">1 Wohnung gratis · kein Abo · funktioniert auch ohne Netz</p>
         <p class="small">Schon in der App? <a href="https://dashboard.dexware.app/app/mietzeuge">Mietakte im Browser öffnen</a> – Protokolle, Fotos und PDF am PC ansehen.</p>
       </div>
-      <div class="art" aria-hidden="true">
-        <div class="glow"></div>
-        <svg class="door" viewBox="0 0 200 190" role="img">
-          <defs>
-            <linearGradient id="mzGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD978" /><stop offset="1" stop-color="#E0A93A" /></linearGradient>
-            <radialGradient id="mzLens" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#14B8A6" /><stop offset=".55" stop-color="#064E4A" /><stop offset="1" stop-color="#061416" /></radialGradient>
-          </defs>
-          <path class="fill" d="M76 118 A52 52 0 1 1 124 118 L136 172 Q138 180 130 180 H70 Q62 180 64 172 Z" fill="url(#mzGold)" />
-          <path class="outline" d="M76 118 A52 52 0 1 1 124 118 L136 172 Q138 180 130 180 H70 Q62 180 64 172 Z" fill="none" stroke="#F6C453" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-          <g class="sealg">
-            <circle cx="100" cy="72" r="40" fill="#061416" />
-            <circle cx="100" cy="72" r="32.8" fill="url(#mzLens)" />
-            <circle cx="100" cy="72" r="32.8" fill="none" stroke="#2DD4BF" stroke-width="3.6" />
-            <circle cx="100" cy="72" r="14.4" fill="#061416" />
-            <circle cx="88" cy="59.2" r="5.6" fill="#FFFFFF" opacity=".9" />
-            <circle cx="108.8" cy="82.4" r="2.4" fill="#FFFFFF" opacity=".5" />
-          </g>
-        </svg>
+      <div class="kopfbild">
+        <div class="blatt"><img src="/img/app/protokoll-440.webp" srcset="/img/app/protokoll-440.webp 440w, /img/app/protokoll-800.webp 800w" sizes="300px" width="800" height="1132" alt="Einzugsprotokoll als PDF mit Prüfcode, Beteiligten und Mängeln im Überblick (Beispiel)" decoding="async" /></div>
+        <div class="tel"><span class="s"><img src="/img/app/vergleich-440.webp" srcset="/img/app/vergleich-440.webp 440w, /img/app/vergleich-800.webp 800w" sizes="262px" width="800" height="1498" alt="Mietzeuge am Handy: Vorher/Nachher-Vergleich, 2 Mängel schon beim Einzug, 1 neu seit Einzug" decoding="async" /></span></div>
       </div>
     </section>
 
@@ -169,6 +164,17 @@
         <div class="step"><h3>Raum für Raum prüfen</h3><p>Wände, Boden, Fenster, Türen, Sanitär … je Punkt: in Ordnung oder Mangel — mit Foto. Dazu Zähler und Schlüssel.</p></div>
         <div class="step"><h3>Beide unterschreiben</h3><p>Du und der Vermieter (oder die Hausverwaltung) unterschreiben am Handy. Das PDF ist sofort fertig.</p></div>
         <div class="step"><h3>Prüfcode holen</h3><p>Das Protokoll bekommt eine Prüfsumme und — mit Wohnungs-Paket — einen Prüfcode mit Server-Zeitstempel.</p></div>
+      </div>
+    </section>
+
+    <section class="band" id="bilder">
+      <h2>So sieht das in der App aus</h2>
+      <p class="sub">Echte Bildschirme mit Beispieldaten.</p>
+      <div class="reihe" tabindex="0" aria-label="Bilder aus der App">
+        <figure><figcaption><b>Punkt für Punkt</b>In Ordnung, Mangel oder nicht vorhanden: ein Tipp genügt.</figcaption><div class="tel"><span class="s"><img src="/img/app/rundgang-440.webp" srcset="/img/app/rundgang-440.webp 440w, /img/app/rundgang-800.webp 800w" sizes="212px" width="800" height="1498" alt="Rundgang: Prüfpunkt Wände mit den Knöpfen In Ordnung, Mangel und Nicht vorhanden" loading="lazy" decoding="async" /></span></div></figure>
+        <figure><figcaption><b>Mangel mit Foto</b>Der Kratzer im Parkett steht mit Bild und Notiz beim Raum.</figcaption><div class="tel"><span class="s"><img src="/img/app/raum-440.webp" srcset="/img/app/raum-440.webp 440w, /img/app/raum-800.webp 800w" sizes="212px" width="800" height="1498" alt="Raum Wohnzimmer: Boden als Mangel mit Foto und Notiz Kratzer im Parkett" loading="lazy" decoding="async" /></span></div></figure>
+        <figure><figcaption><b>Protokoll als PDF</b>Beteiligte, Mängel und Prüfcode auf einen Blick.</figcaption><div class="blatt"><img src="/img/app/protokoll-440.webp" srcset="/img/app/protokoll-440.webp 440w, /img/app/protokoll-800.webp 800w" sizes="212px" width="800" height="1132" alt="Einzugsprotokoll als PDF mit Prüfcode und Mängelliste (Beispiel)" loading="lazy" decoding="async" /></div></figure>
+        <figure><figcaption><b>Kaution im Blick</b>Zeitplan nach dem Auszug: wann du nachfragst, wann du schreibst.</figcaption><div class="tel"><span class="s"><img src="/img/app/kaution-440.webp" srcset="/img/app/kaution-440.webp 440w, /img/app/kaution-800.webp 800w" sizes="212px" width="800" height="1498" alt="Kaution: offener Betrag, Eckdaten und Zeitplan nach dem Auszug" loading="lazy" decoding="async" /></span></div></figure>
       </div>
     </section>
 
@@ -193,19 +199,13 @@
     <section class="band">
       <h2>Beim Auszug: „war schon beim Einzug“</h2>
       <p class="sub">Mietzeuge vergleicht Auszug und Einzug Punkt für Punkt — mit Vorher/Nachher-Schieber und Vergleichsbericht als PDF.</p>
-      <div class="compare">
-        <div class="ba"><div class="ph"><svg class="szene" viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <rect width="320" height="150" fill="#A0703F"/>
-  <path d="M0 13H320" stroke="#7E5530" stroke-width="2"/><path d="M-20 -13v26" stroke="#7E5530" stroke-width="2"/><path d="M76 -13v26" stroke="#7E5530" stroke-width="2"/><path d="M172 -13v26" stroke="#7E5530" stroke-width="2"/><path d="M268 -13v26" stroke="#7E5530" stroke-width="2"/><path d="M0 39H320" stroke="#7E5530" stroke-width="2"/><path d="M28 13v26" stroke="#7E5530" stroke-width="2"/><path d="M124 13v26" stroke="#7E5530" stroke-width="2"/><path d="M220 13v26" stroke="#7E5530" stroke-width="2"/><path d="M316 13v26" stroke="#7E5530" stroke-width="2"/><path d="M0 65H320" stroke="#7E5530" stroke-width="2"/><path d="M-20 39v26" stroke="#7E5530" stroke-width="2"/><path d="M76 39v26" stroke="#7E5530" stroke-width="2"/><path d="M172 39v26" stroke="#7E5530" stroke-width="2"/><path d="M268 39v26" stroke="#7E5530" stroke-width="2"/><path d="M0 91H320" stroke="#7E5530" stroke-width="2"/><path d="M28 65v26" stroke="#7E5530" stroke-width="2"/><path d="M124 65v26" stroke="#7E5530" stroke-width="2"/><path d="M220 65v26" stroke="#7E5530" stroke-width="2"/><path d="M316 65v26" stroke="#7E5530" stroke-width="2"/><path d="M0 117H320" stroke="#7E5530" stroke-width="2"/><path d="M-20 91v26" stroke="#7E5530" stroke-width="2"/><path d="M76 91v26" stroke="#7E5530" stroke-width="2"/><path d="M172 91v26" stroke="#7E5530" stroke-width="2"/><path d="M268 91v26" stroke="#7E5530" stroke-width="2"/><path d="M0 143H320" stroke="#7E5530" stroke-width="2"/><path d="M28 117v26" stroke="#7E5530" stroke-width="2"/><path d="M124 117v26" stroke="#7E5530" stroke-width="2"/><path d="M220 117v26" stroke="#7E5530" stroke-width="2"/><path d="M316 117v26" stroke="#7E5530" stroke-width="2"/>
-  <path d="M120 76l78-10" stroke="#F3E6D3" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="159" cy="71" r="34" fill="none" stroke="#F6C453" stroke-width="4"/>
-</svg><span class="lab">Einzug · 01.03.2023</span></div><div class="body"><b>Wohnzimmer · Boden</b><br /><span class="pill old">war schon beim Einzug</span></div></div>
-        <div class="ba"><div class="ph after"><svg class="szene" viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <rect width="320" height="150" fill="#D9D4CB"/><rect y="0" width="320" height="18" fill="#C4BEB3"/>
-  <rect x="20" y="40" width="70" height="44" rx="6" fill="#B9B3A8"/><circle cx="55" cy="62" r="6" fill="#8F897F"/>
-  <circle cx="196" cy="88" r="17" fill="#5B4636" opacity=".85"/><circle cx="196" cy="88" r="11" fill="#3D2E23" opacity=".8"/>
-  <circle cx="196" cy="88" r="34" fill="none" stroke="#F87171" stroke-width="4"/>
-</svg><span class="lab">Auszug · 31.08.2026</span></div><div class="body"><b>Küche · Arbeitsplatte</b><br /><span class="pill new">neu seit Einzug</span></div></div>
+      <div class="seit">
+        <div class="aus"><img src="/img/app/schieber-440.webp" srcset="/img/app/schieber-440.webp 440w, /img/app/schieber-800.webp 800w" sizes="(max-width: 860px) 92vw, 520px" width="800" height="724" alt="Vorher/Nachher-Schieber in der App: Wohnzimmer Boden mit Kratzer, Einzug links, Auszug rechts, Hinweis war schon beim Einzug" loading="lazy" decoding="async" /></div>
+        <ul>
+          <li><span class="pill old">war schon beim Einzug</span>Der Mangel steht schon im Einzugsprotokoll.</li>
+          <li><span class="pill new">neu seit Einzug</span>Der Mangel ist erst in der Mietzeit dazugekommen.</li>
+          <li><span>Schieber nach links oder rechts: So siehst du beide Fotos an derselben Stelle.</span></li>
+        </ul>
       </div>
     </section>
 

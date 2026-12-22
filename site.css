@@ -75,7 +75,7 @@ img, svg { max-width: 100%; }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 900; font-size: 20px; letter-spacing: -0.3px; }
 .brand img { width: 36px; height: 36px; border-radius: 10px; }
-.brand b { color: var(--seal-deep); }
+.brand b { color: var(--seal-deep); margin-left: -10px; } /* „Mietzeuge“ ohne Lücke (gap der Kopfzeile) */
 :root[data-theme='dark'] .brand b { color: var(--seal); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .brand b { color: var(--seal); } }
 .top nav { display: flex; align-items: center; gap: 14px; font-size: 14px; font-weight: 700; }
